@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK | Gaming Creator</title>
+<meta name="description" content="DARK - Gaming Creator">
+<style>
+:root{
+  --bg:#07070a; --card:rgba(18,18,24,.78); --text:#fff;
+  --muted:#a7a7b3; --accent:#ff1744; --accent2:#8b5cf6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,23,68,.22), transparent 35%),
+    radial-gradient(circle at 10% 80%, rgba(139,92,246,.15), transparent 30%),
+    var(--bg);
+  display:flex; justify-content:center; padding:28px 16px;
+  overflow-x:hidden;
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.12;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.container{width:100%;max-width:470px;position:relative;z-index:1}
+.profile{text-align:center;margin:12px 0 24px}
+.avatar{
+  width:92px;height:92px;border-radius:50%;margin:auto;
+  display:grid;place-items:center;font-size:31px;font-weight:900;
+  letter-spacing:2px;background:linear-gradient(145deg,#191923,#050507);
+  border:2px solid rgba(255,23,68,.8);
+  box-shadow:0 0 25px rgba(255,23,68,.35), inset 0 0 25px rgba(139,92,246,.12);
+}
+h1{margin:14px 0 5px;font-size:34px;letter-spacing:5px}
+.tag{color:var(--muted);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.card{
+  background:var(--card); border:1px solid rgba(255,255,255,.09);
+  border-radius:22px; padding:22px; margin:14px 0;
+  backdrop-filter:blur(14px); box-shadow:0 15px 45px rgba(0,0,0,.35);
+}
+.card-title{font-size:15px;font-weight:800;letter-spacing:1.5px;margin-bottom:18px}
+.bank-row{
+  display:flex;justify-content:space-between;gap:15px;
+  padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.bank-row:last-of-type{border-bottom:0}
+.label{color:var(--muted);font-size:13px}
+.value{font-weight:700;text-align:right}
+.account{font-size:20px;letter-spacing:1px}
+.btn{
+  width:100%;border:0;border-radius:14px;padding:15px 18px;
+  margin-top:13px;color:white;font-size:15px;font-weight:800;
+  cursor:pointer;text-decoration:none;display:flex;align-items:center;
+  justify-content:center;gap:8px;transition:.2s transform,.2s filter;
+}
+.btn:active{transform:scale(.98)}
+.copy{background:linear-gradient(135deg,#ff1744,#d50035);box-shadow:0 8px 25px rgba(255,23,68,.25)}
+.donate{background:linear-gradient(135deg,#18b86a,#087f4c);box-shadow:0 8px 25px rgba(24,184,106,.2)}
+.social{
+  background:linear-gradient(135deg,#15151d,#0e0e14);
+  border:1px solid rgba(255,255,255,.1)
+}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:12px;line-height:1.5}
+.footer{text-align:center;color:#656571;font-size:11px;margin:24px 0 8px}
+.toast{
+  position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);
+  background:#fff;color:#111;padding:11px 16px;border-radius:999px;
+  font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:5;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main class="container">
+  <section class="profile">
+    <div class="avatar">D</div>
+    <h1>DARK</h1>
+    <div class="tag">Gaming Creator</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">💰 ỦNG HỘ DARK</div>
+    <div class="bank-row"><span class="label">Ngân hàng</span><span class="value">MB BANK</span></div>
+    <div class="bank-row"><span class="label">Chủ tài khoản</span><span class="value">Phạm Hoàng Vũ</span></div>
+    <div class="bank-row"><span class="label">Số tài khoản</span><span class="value account" id="account">0345670350</span></div>
+    <button class="btn copy" onclick="copyAccount()">📋 SAO CHÉP STK</button>
+    <div class="note">Cảm ơn anh em đã ủng hộ DARK ❤️</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">🔥 DONATE</div>
+    <a class="btn donate" href="https://zypage.com/darkcut" target="_blank" rel="noopener">💚 DONATE NGAY</a>
+  </section>
+
+  <section class="card">
+    <div class="card-title">🎮 KẾT NỐI</div>
+    <a class="btn social" href="https://zypage.com/darkcut" target="_blank" rel="noopener">🔗 LINK DONATE / SOCIAL</a>
+  </section>
+
+  <div class="footer">DARK • GAMING CREATOR</div>
+</main>
+
+<div class="toast" id="toast">Đã sao chép số tài khoản ✓</div>
+
+<script>
+function copyAccount(){
+  const account = document.getElementById('account').textContent.trim();
+  navigator.clipboard.writeText(account).then(showToast).catch(()=>{
+    const area=document.createElement('textarea');
+    area.value=account; document.body.appendChild(area); area.select();
+    document.execCommand('copy'); area.remove(); showToast();
+  });
+}
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),1800);
+}
+</script>
+</body>
+</html>
